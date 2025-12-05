@@ -3,195 +3,50 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title><?= $this->renderSection('title', 'SIAKAD FTTK') ?></title>
+    <title><?= $this->renderSection('title', 'EDUSYS FTTK') ?></title>
     
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
     <style>
-        /* CSS BARU:
-          Menggunakan struktur layout Mahasiswa (display: flex)
-          + digabung dengan CSS Dosen (tabel, tombol, form)
-        */
-        body {
-            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
-            margin: 0;
-            background-color: #f8f9fa;
-        }
-        .app-container {
-            display: flex;
-            min-height: 100vh;
-        }
-
-        /* --- Sidebar --- */
-        .sidebar {
-            width: 250px;
-            background-color: #2c3e50; /* Warna Dosen (lebih gelap) */
-            color: white;
-            padding: 1.5rem;
-            flex-shrink: 0;
-            box-shadow: 2px 0 5px rgba(0,0,0,0.1);
-        }
-        .sidebar-header {
-            font-size: 1.5rem; /* Ukuran dari layout Dosen */
-            font-weight: 600;
-            margin-bottom: 1.5rem;
-            color: #ecf0f1;
-            text-align: center;
-            /* --- TAMBAHAN: Transisi agar mulus --- */
-            transition: color 0.2s;
-        }
-        .sidebar-menu {
-            list-style: none;
-            padding: 0;
-            margin: 0;
-        }
-        .sidebar-menu li {
-            margin-bottom: 10px; /* Jarak dari layout Dosen */
-        }
-        .sidebar-menu li a {
-            color: #bdc3c7;
-            text-decoration: none;
-            display: block;
-            padding: 12px 15px; /* Ukuran dari layout Dosen */
-            border-radius: 6px;
-            transition: background-color 0.2s, color 0.2s;
-        }
-        .sidebar-menu li a:hover {
-            background-color: #34495e;
-            color: white;
-        }
-        .sidebar-menu li a.active {
-            /* --- PERBAIKAN: Diubah jadi biru (spt Mahasiswa) --- */
-            background-color: #007bff; 
-            color: white;
-            font-weight: 500;
-        }
-
-        /* --- Konten Utama --- */
-        .main-content {
-            flex-grow: 1;
-            display: flex;
-            flex-direction: column;
-            background-color: #f4f7f6; /* Warna BG dari layout Dosen */
-        }
+        /* CSS yang sama dengan di atas, disalin agar file independen */
+        :root { --sidebar-bg: #ffffff; --sidebar-text: #64748b; --primary-gradient: linear-gradient(135deg, #00b894 0%, #0984e3 100%); --active-bg: #e0fcf6; --active-text: #00b894; --body-bg: #f8fafc; --card-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.1); }
+        body { font-family: 'Poppins', sans-serif; background-color: var(--body-bg); margin: 0; color: #334155; }
+        .app-container { display: flex; min-height: 100vh; }
+        .sidebar { width: 280px; background-color: var(--sidebar-bg); display: flex; flex-direction: column; border-right: 1px solid #e2e8f0; position: fixed; height: 100vh; z-index: 10; }
+        .sidebar-header { padding: 2rem 1.5rem; display: flex; align-items: center; gap: 12px; color: #0f172a; font-weight: 800; font-size: 1.4rem; letter-spacing: -0.5px; }
+        .brand-icon { width: 40px; height: 40px; background: linear-gradient(135deg, #fdcb6e 0%, #e17055 100%); /* Orange-ish untuk Dosen */ border-radius: 10px; display: flex; align-items: center; justify-content: center; color: white; font-size: 1.2rem; box-shadow: 0 4px 10px rgba(225, 112, 85, 0.3); }
+        .sidebar-menu { list-style: none; padding: 0 1rem; margin-top: 1rem; }
+        .sidebar-menu li { margin-bottom: 0.5rem; }
+        .sidebar-menu li a { display: flex; align-items: center; gap: 15px; padding: 12px 16px; color: var(--sidebar-text); text-decoration: none; border-radius: 12px; font-weight: 500; font-size: 0.95rem; transition: all 0.3s; }
+        .sidebar-menu li a:hover { background-color: #f8fafc; color: #e17055; transform: translateX(5px); }
+        .sidebar-menu li a.active { background-color: #fff1eb; color: #e17055; font-weight: 600; }
+        .sidebar-menu li a i { width: 20px; text-align: center; font-size: 1.1rem; }
+        .main-content { flex-grow: 1; margin-left: 280px; display: flex; flex-direction: column; }
+        .header { background-color: rgba(255, 255, 255, 0.8); backdrop-filter: blur(10px); padding: 1rem 2.5rem; display: flex; justify-content: space-between; align-items: center; position: sticky; top: 0; z-index: 5; border-bottom: 1px solid #e2e8f0; }
+        .page-title { font-size: 1.25rem; font-weight: 700; color: #1e293b; margin: 0; }
+        .user-profile { display: flex; align-items: center; gap: 15px; }
+        .user-info { text-align: right; font-size: 0.85rem; }
+        .user-info span { display: block; font-weight: 600; color: #334155; }
+        .user-info small { color: #94a3b8; }
+        .logout-btn { width: 35px; height: 35px; border-radius: 50%; background-color: #fee2e2; color: #ef4444; display: flex; align-items: center; justify-content: center; text-decoration: none; transition: all 0.2s; }
+        .logout-btn:hover { background-color: #ef4444; color: white; transform: scale(1.1); }
+        .content-body { padding: 2.5rem; }
+        .content-box { background: white; border-radius: 16px; padding: 2rem; box-shadow: var(--card-shadow); }
         
-        /* Header Halaman (Judul & Logout) */
-        .header {
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
-            padding: 1.5rem 2rem;
-            background-color: white;
-            border-bottom: 2px solid #e0e0e0; /* Border dari layout Dosen */
-        }
-        .header-title {
-            font-size: 1.8rem; /* Ukuran dari layout Dosen */
-            font-weight: 600;
-            margin: 0;
-            color: #34495e;
-        }
-        .logout-btn {
-            background-color: #e74c3c;
-            color: white;
-            padding: 10px 15px; /* Ukuran dari layout Dosen */
-            text-decoration: none;
-            border-radius: 6px;
-            font-weight: 500;
-        }
+        .btn { padding: 0.6rem 1.2rem; border-radius: 8px; text-decoration: none; color: white; font-weight: 500; display: inline-flex; align-items: center; gap: 8px; font-size: 0.9rem; transition: transform 0.2s; border: none; cursor: pointer; }
+        .btn:hover { transform: translateY(-2px); }
+        .btn-info { background-color: #0984e3; }
+        .btn-submit { background-color: #00b894; }
+        .btn-back { background-color: #94a3b8; margin-bottom: 1rem; }
         
-        /* Konten Halaman */
-        .content-body {
-            padding: 2rem;
-            flex-grow: 1;
-        }
-        .page-content {
-            background-color: #ffffff;
-            padding: 25px;
-            border-radius: 8px;
-            box-shadow: 0 4px 12px rgba(0,0,0,0.05);
-        }
-
-        /* --- CSS Tambahan (Gabungan Dosen & Mahasiswa) --- */
+        table { width: 100%; border-collapse: separate; border-spacing: 0; margin-top: 1rem; border: 1px solid #f1f5f9; border-radius: 12px; overflow: hidden; }
+        th { background-color: #f8fafc; padding: 1rem; text-align: left; color: #64748b; font-weight: 600; text-transform: uppercase; font-size: 0.8rem; }
+        td { padding: 1rem; border-top: 1px solid #f1f5f9; }
+        tr:hover td { background-color: #f8fafc; }
+        td input[type="text"] { width: 80%; padding: 0.5rem; border: 1px solid #cbd5e1; border-radius: 6px; text-align: center; }
         
-        /* Box Info (dari layout Dosen) */
-        .info-box {
-            background: #ecf0f1;
-            border: 1px solid #bdc3c7;
-            padding: 20px;
-            border-radius: 8px;
-            margin-bottom: 20px;
-        }
-        .info-box.welcome-box {
-            background: #e6f7ff;
-            border-color: #b3e0ff;
-            color: #0056b3;
-        }
-        .info-box h3 { margin-top: 0; }
-        .info-kelas { background: #e2e3e5; padding: 1rem; border-radius: 4px; margin-bottom: 1rem; }
-        
-        /* Tombol (dari layout Dosen) */
-        .btn {
-            display: inline-block;
-            padding: 10px 15px;
-            text-decoration: none;
-            border-radius: 6px;
-            color: white;
-            font-weight: 500;
-            border: none;
-            cursor: pointer;
-            font-size: 0.95rem;
-            transition: background-color 0.2s;
-        }
-        .btn-info { background-color: #3498db; }
-        .btn-info:hover { background-color: #2980b9; }
-        .btn-back { background: #6c757d; margin-bottom: 15px; }
-        .btn-back:hover { background: #5a6268; }
-        .btn-submit { background: #28a745; border: none; font-size: 1rem; cursor: pointer; margin-top: 1rem; }
-        .btn-submit:hover { background: #218838; }
-
-        /* Tabel (dari layout Dosen) */
-        table { 
-            width: 100%; 
-            border-collapse: collapse; 
-            margin-top: 1rem; 
-            background-color: white;
-        }
-        th, td { 
-            border: 1px solid #ddd; 
-            padding: 0.75rem; 
-            text-align: left; 
-            vertical-align: middle;
-        }
-        th { background-color: #f4f4f4; }
-        
-        td input[type="text"] { 
-            width: 90%; 
-            padding: 0.5rem; 
-            border: 1px solid #ccc; 
-            border-radius: 4px; 
-            font-size: 0.95rem;
-        }
-
-        /* Pesan Sukses/Error */
-        .success-message {
-            background-color: #d4edda;
-            color: #155724;
-            border: 1px solid #c3e6cb;
-            padding: 0.75rem;
-            border-radius: 4px;
-            margin-top: 1rem;
-            margin-bottom: 1rem;
-        }
-        .error-message {
-            background-color: #f8d7da;
-            color: #721c24;
-            border: 1px solid #f5c6cb;
-            padding: 0.75rem;
-            border-radius: 4px;
-            margin-top: 1rem;
-            margin-bottom: 1rem;
-        }
-
-        /* --- CSS HOVER HEADER (DIHAPUS) --- */
-        
+        .success-message { background: #d1fae5; color: #065f46; padding: 1rem; border-radius: 8px; margin-bottom: 1rem; }
     </style>
 </head>
 <body>
@@ -199,61 +54,56 @@
     <div class="app-container">
         
         <?php
-            // Logika baru untuk mendeteksi link aktif secara otomatis dari URL
             $request = \Config\Services::request();
-            $segment = $request->getUri()->getSegment(2); // Ambil segmen ke-2 (misal: 'dashboard' atau 'jadwal')
-
+            $segment = $request->getUri()->getSegment(2);
             $active_link = '';
-            if ($segment === 'dashboard') {
-                $active_link = 'dashboard';
-            } elseif ($segment === 'jadwal' || $segment === 'nilai') {
-                $active_link = 'jadwal';
-            }
+            if ($segment === 'dashboard') { $active_link = 'dashboard'; } 
+            elseif ($segment === 'jadwal' || $segment === 'nilai') { $active_link = 'jadwal'; }
         ?>
 
-        <!-- Sidebar Navigasi -->
         <aside class="sidebar">
             <div class="sidebar-header">
-                SIAKAD FTTK
+                <div class="brand-icon"><i class="fas fa-chalkboard-teacher"></i></div>
+                <div>EDUSYS</div>
             </div>
             
-            <!-- Menu Sidebar KHUSUS DOSEN -->
             <ul class="sidebar-menu">
-                <li class="<?= ($active_link === 'dashboard') ? 'active' : '' ?>">
-                    <a href="<?= base_url('/dosen/dashboard') ?>">Dashboard</a>
+                <li>
+                    <a href="<?= base_url('/dosen/dashboard') ?>" class="<?= ($active_link === 'dashboard') ? 'active' : '' ?>">
+                        <i class="fas fa-home"></i> <span>Dashboard</span>
+                    </a>
                 </li>
-                <li class="<?= ($active_link === 'jadwal') ? 'active' : '' ?>">
-                    <a href="<?= base_url('/dosen/jadwal') ?>">Jadwal Mengajar & Isi Nilai</a>
+                <li>
+                    <a href="<?= base_url('/dosen/jadwal') ?>" class="<?= ($active_link === 'jadwal') ? 'active' : '' ?>">
+                        <i class="fas fa-clipboard-list"></i> <span>Jadwal & Nilai</span>
+                    </a>
                 </li>
             </ul>
         </aside>
 
-        <!-- Konten Utama -->
         <main class="main-content">
-            
-            <!-- Header Halaman (Judul & Logout) -->
             <header class="header">
-                <h1 class="header-title">
+                <h2 class="page-title">
                     <?= $this->renderSection('page_title', 'Dashboard') ?>
-                </h1>
-                <a href="<?= base_url('/logout') ?>" class="logout-btn">Logout</a>
+                </h2>
+                <div class="user-profile">
+                    <div class="user-info">
+                        <span>Dosen Pengampu</span>
+                        <small>Akademik</small>
+                    </div>
+                    <a href="<?= base_url('/logout') ?>" class="logout-btn" title="Logout">
+                        <i class="fas fa-power-off"></i>
+                    </a>
+                </div>
             </header>
 
-            <!-- Konten spesifik per halaman (dari view anak) -->
             <section class="content-body">
-                <!-- 
-                  Kita pakai .page-content dari layout Dosen sebelumnya
-                  agar kontennya punya box putih 
-                -->
-                <div class="page-content">
+                <div class="content-box">
                     <?= $this->renderSection('content') ?>
                 </div>
             </section>
         </main>
     </div>
 
-    <!-- === SCRIPT HOVER HEADER (DIHAPUS) === -->
-    
 </body>
 </html>
-

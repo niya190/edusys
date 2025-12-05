@@ -1,43 +1,47 @@
-<!-- 1. Memakai layout master -->
 <?= $this->extend('layouts/mahasiswa_layout') ?>
 
-<!-- 2. Mengisi title -->
 <?= $this->section('title') ?>
     Mahasiswa Dashboard
 <?= $this->endSection() ?>
 
-<!-- 3. Mengisi sidebar_menu (tandai 'Dashboard' sebagai active) -->
 <?= $this->section('sidebar_menu') ?>
     <ul class="sidebar-menu">
-        <li><a href="<?= base_url('/mahasiswa/dashboard') ?>" class="active">Dashboard</a></li>
-        <li><a href="<?= base_url('/mahasiswa/krs') ?>">Ambil KRS</a></li>
-        <li><a href="<?= base_url('/mahasiswa/khs') ?>">Lihat KHS & IPK</a></li>
+        <li>
+            <a href="<?= base_url('/mahasiswa/dashboard') ?>" class="active">
+                <i class="fas fa-home"></i> <span>Dashboard</span>
+            </a>
+        </li>
+        <li style="margin-top: 10px; padding-left: 15px; font-size: 0.75rem; color: #94a3b8; font-weight: 600; text-transform: uppercase;">Akademik</li>
+        <li>
+            <a href="<?= base_url('/mahasiswa/krs') ?>">
+                <i class="fas fa-edit"></i> <span>Ambil KRS</span>
+            </a>
+        </li>
+        <li>
+            <a href="<?= base_url('/mahasiswa/khs') ?>">
+                <i class="fas fa-file-invoice"></i> <span>Lihat KHS & IPK</span>
+            </a>
+        </li>
     </ul>
 <?= $this->endSection() ?>
 
-<!-- 4. Mengisi page_title -->
 <?= $this->section('page_title') ?>
     Dashboard Mahasiswa
 <?= $this->endSection() ?>
 
-<!-- 5. Mengisi content (KONTEN BARU YANG BENAR) -->
 <?= $this->section('content') ?>
     
-    <!-- Box Selamat Datang -->
-    <div class="info-box">
-        <!-- Ambil nama dari controller -->
-        <h3>Selamat Datang, <?= esc($mahasiswa['nama'] ?? 'Mahasiswa') ?>!</h3>
-        <p>Anda login sebagai mahasiswa dengan NIM: <strong><?= esc($mahasiswa['nim'] ?? '-') ?></strong></p>
+    <div class="content-box" style="border-left: 5px solid #0984e3;">
+        <h3 style="margin-top:0; color: #1e293b;">Selamat Datang, <?= esc($mahasiswa['nama'] ?? 'Mahasiswa') ?>!</h3>
+        <p style="color: #64748b;">Anda login sebagai mahasiswa dengan NIM: <strong><?= esc($mahasiswa['nim'] ?? '-') ?></strong></p>
     </div>
 
-    <!-- Box Ringkasan -->
-    <div class="info-box">
-        <h3>Ringkasan Akademik</h3>
-        <!-- Ambil total SKS dari controller -->
-        <p>Anda telah mengambil <strong><?= esc($total_sks_diambil) ?></strong> SKS pada semester ini.</p>
-        <p>Gunakan menu di samping untuk mengelola rencana studi Anda atau melihat hasil studi.</p>
-        <br>
-        <a href="<?= base_url('/mahasiswa/krs') ?>" class="btn btn-success">Mulai Ambil KRS</a>
+    <div class="content-box">
+        <h3 style="margin-top:0; color: #1e293b;"><i class="fas fa-chart-pie" style="color: #00b894; margin-right: 8px;"></i> Ringkasan Akademik</h3>
+        <p style="color: #64748b; margin-bottom: 20px;">Anda telah mengambil <strong style="color: #00b894; font-size: 1.2rem;"><?= esc($total_sks_diambil) ?></strong> SKS pada semester ini.</p>
+        
+        <a href="<?= base_url('/mahasiswa/krs') ?>" class="btn btn-success">
+            <i class="fas fa-plus-circle"></i> Mulai Ambil KRS
+        </a>
     </div>
 <?= $this->endSection() ?>
-

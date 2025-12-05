@@ -3,256 +3,289 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title><?= $this->renderSection('title', 'Admin Dashboard') ?> - EDUSYS FTTK</title>
     
-    <!-- Judul tab browser, diambil dari section 'title' -->
-    <title><?= $this->renderSection('title', 'Admin Dashboard') ?> - SIAKAD FTTK</title>
-    
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
     <style>
-        /* CSS untuk layout master Admin */
-        body {
-            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
-            margin: 0;
-            background-color: #f4f7f6;
+        :root {
+            /* Warna Utama: Mint & Biru Modern */
+            --sidebar-bg: #ffffff;
+            --sidebar-text: #64748b;
+            --primary-gradient: linear-gradient(135deg, #00b894 0%, #0984e3 100%);
+            --active-bg: #e0fcf6; /* Mint sangat muda */
+            --active-text: #00b894;
+            --body-bg: #f1f5f9;
+            --card-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.1), 0 4px 6px -2px rgba(0, 0, 0, 0.05);
         }
+
+        body {
+            font-family: 'Poppins', sans-serif;
+            background-color: var(--body-bg);
+            margin: 0;
+            color: #334155;
+        }
+
         .app-container {
             display: flex;
             min-height: 100vh;
         }
-        
-        /* --- Sidebar --- */
+
+        /* --- SIDEBAR CANTIK --- */
         .sidebar {
-            width: 250px;
-            background-color: #2c3e50; /* Warna abu-abu gelap */
-            color: white;
-            padding: 1.5rem;
-            flex-shrink: 0;
+            width: 280px;
+            background-color: var(--sidebar-bg);
+            display: flex;
+            flex-direction: column;
+            border-right: 1px solid #e2e8f0;
+            position: fixed; /* Sidebar diam saat scroll */
+            height: 100vh;
+            z-index: 10;
         }
+
         .sidebar-header {
-            font-size: 1.25rem;
-            font-weight: 600;
-            margin-bottom: 1.5rem;
-            color: #ecf0f1;
-            padding-bottom: 1rem;
-            border-bottom: 1px solid #34495e;
+            padding: 2rem 1.5rem;
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            color: #0f172a;
+            font-weight: 800;
+            font-size: 1.4rem;
+            letter-spacing: -0.5px;
         }
+        
+        /* Ikon Logo Buatan */
+        .brand-icon {
+            width: 40px;
+            height: 40px;
+            background: var(--primary-gradient);
+            border-radius: 10px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-size: 1.2rem;
+            box-shadow: 0 4px 10px rgba(9, 132, 227, 0.3);
+        }
+
         .sidebar-menu {
             list-style: none;
-            padding: 0;
-            margin: 0;
+            padding: 0 1rem;
+            margin-top: 1rem;
+            overflow-y: auto; /* Scroll jika menu panjang */
         }
+
         .sidebar-menu li {
             margin-bottom: 0.5rem;
         }
+
         .sidebar-menu li a {
-            color: #bdc3c7; /* Warna teks link */
+            display: flex;
+            align-items: center;
+            gap: 15px;
+            padding: 12px 16px;
+            color: var(--sidebar-text);
             text-decoration: none;
-            display: block;
-            padding: 0.75rem 1rem;
-            border-radius: 6px;
-            transition: background-color 0.2s, color 0.2s;
-        }
-        .sidebar-menu li a:hover {
-            background-color: #34495e; /* Hover sedikit lebih terang */
-            color: white;
-        }
-        /* Style 'active' (MERAH/OREN) yang Anda minta */
-        .sidebar-menu li a.active {
-            background-color: #e74c3c; /* Warna merah/oren */
-            color: white;
+            border-radius: 12px;
             font-weight: 500;
+            font-size: 0.95rem;
+            transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
         }
 
-        /* --- Konten Utama --- */
+        /* Efek Hover Menu */
+        .sidebar-menu li a:hover {
+            background-color: #f8fafc;
+            color: #00b894;
+            transform: translateX(5px); /* Geser sedikit ke kanan */
+        }
+
+        /* Efek Menu AKTIF */
+        .sidebar-menu li a.active {
+            background-color: var(--active-bg);
+            color: var(--active-text);
+            font-weight: 600;
+            box-shadow: 0 4px 12px rgba(0, 184, 148, 0.15);
+        }
+        
+        .sidebar-menu li a i {
+            width: 20px;
+            text-align: center;
+            font-size: 1.1rem;
+        }
+
+        /* --- KONTEN UTAMA --- */
         .main-content {
             flex-grow: 1;
+            margin-left: 280px; /* Memberi ruang untuk fixed sidebar */
             display: flex;
             flex-direction: column;
         }
+
+        /* Header Atas */
         .header {
+            background-color: rgba(255, 255, 255, 0.8);
+            backdrop-filter: blur(10px); /* Efek kaca */
+            padding: 1rem 2.5rem;
             display: flex;
             justify-content: space-between;
             align-items: center;
-            padding: 1.5rem 2rem;
-            background-color: white;
-            border-bottom: 1px solid #dee2e6;
-        }
-        .header-title {
-            font-size: 1.5rem;
-            font-weight: 600;
-            margin: 0;
-            color: #343a40;
-        }
-        .logout-btn {
-            background-color: #dc3545;
-            color: white;
-            padding: 0.6rem 1rem;
-            text-decoration: none;
-            border-radius: 6px;
-            font-weight: 500;
-        }
-        .content-body {
-            padding: 2rem;
-            flex-grow: 1;
-        }
-        .content-box {
-            background-color: #ffffff;
-            padding: 25px;
-            border-radius: 8px;
-            box-shadow: 0 4px 12px rgba(0,0,0,0.05);
+            position: sticky;
+            top: 0;
+            z-index: 5;
+            border-bottom: 1px solid #e2e8f0;
         }
 
-        /* --- CSS Tambahan untuk Form, Tabel, Tombol --- */
-        .btn {
-            display: inline-block;
-            padding: 10px 15px;
+        .page-title {
+            font-size: 1.25rem;
+            font-weight: 700;
+            color: #1e293b;
+            margin: 0;
+        }
+
+        /* Profil User di Pojok Kanan */
+        .user-profile {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+        }
+        .user-info {
+            text-align: right;
+            font-size: 0.85rem;
+        }
+        .user-info span { display: block; font-weight: 600; color: #334155; }
+        .user-info small { color: #94a3b8; }
+        
+        .logout-btn {
+            width: 35px;
+            height: 35px;
+            border-radius: 50%;
+            background-color: #fee2e2;
+            color: #ef4444;
+            display: flex;
+            align-items: center;
+            justify-content: center;
             text-decoration: none;
-            border-radius: 6px;
+            transition: all 0.2s;
+        }
+        .logout-btn:hover {
+            background-color: #ef4444;
+            color: white;
+            transform: scale(1.1);
+        }
+
+        .content-body {
+            padding: 2.5rem;
+        }
+
+        .content-box {
+            background: white;
+            border-radius: 16px;
+            padding: 2rem;
+            box-shadow: var(--card-shadow);
+        }
+
+        /* --- Styling Tombol & Tabel (Sama seperti sebelumnya tapi diperhalus) --- */
+        .btn {
+            padding: 0.6rem 1.2rem;
+            border-radius: 8px;
+            text-decoration: none;
             color: white;
             font-weight: 500;
             border: none;
             cursor: pointer;
-            font-size: 0.95rem;
-            transition: background-color 0.2s;
+            transition: transform 0.2s;
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            font-size: 0.9rem;
         }
-        .btn-primary { background-color: #007bff; }
-        .btn-warning { background-color: #ffc107; color: #212529; }
-        .btn-danger { background-color: #dc3545; }
-        .btn-sm { padding: 5px 10px; font-size: 0.8rem; }
-        .btn-back { background: #6c757d; margin-bottom: 15px; }
+        .btn:hover { transform: translateY(-2px); }
+        .btn-primary { background: var(--primary-gradient); box-shadow: 0 4px 10px rgba(0, 184, 148, 0.3); }
+        .btn-warning { background-color: #f59e0b; color: white; }
+        .btn-danger { background-color: #ef4444; }
+        .btn-back { background-color: #94a3b8; margin-bottom: 1rem; }
 
-        table {
-            width: 100%;
-            border-collapse: collapse;
-            margin-top: 1rem;
-            border: 1px solid #dee2e6;
-        }
-        th, td {
-            border: 1px solid #dee2e6;
-            padding: 0.75rem;
-            text-align: left;
-            vertical-align: middle;
-        }
-        th { background-color: #f8f9fa; }
+        /* Tabel Modern */
+        table { width: 100%; border-collapse: separate; border-spacing: 0; margin-top: 1rem; border: 1px solid #f1f5f9; border-radius: 12px; overflow: hidden; }
+        th { background-color: #f8fafc; padding: 1rem; text-align: left; color: #64748b; font-weight: 600; text-transform: uppercase; font-size: 0.8rem; letter-spacing: 0.5px; }
+        td { padding: 1rem; border-top: 1px solid #f1f5f9; color: #334155; }
+        tr:hover td { background-color: #f8fafc; }
 
-        .form-group {
-            margin-bottom: 1rem;
-        }
-        .form-group label {
-            display: block;
-            margin-bottom: 0.5rem;
-            font-weight: 500;
-        }
-        .form-control {
-            width: 100%;
-            padding: 0.75rem;
-            font-size: 1rem;
-            border: 1px solid #ced4da;
-            border-radius: 4px;
-            box-sizing: border-box; /* Penting */
-        }
-        /* Style untuk input 'number' */
-        .form-control[type="number"] {
-            width: 150px; /* Buat input SKS lebih kecil */
-        }
-        .form-group small {
-            color: #6c757d;
-            margin-top: 0.25rem;
-        }
-
-        .success-message {
-            background-color: #d4edda;
-            color: #155724;
-            border: 1px solid #c3e6cb;
-            padding: 0.75rem;
-            border-radius: 4px;
-            margin: 1rem 0;
-        }
-        .error-message {
-            background-color: #f8d7da;
-            color: #721c24;
-            border: 1px solid #f5c6cb;
-            padding: 1rem;
-            border-radius: 4px;
-            margin: 1rem 0;
-        }
-        .table-responsive {
-            overflow-x: auto;
-        }
+        .form-control { width: 100%; padding: 0.75rem; border: 1px solid #cbd5e1; border-radius: 8px; margin-bottom: 1rem; box-sizing: border-box; font-family: inherit;}
+        .form-control:focus { outline: none; border-color: #00b894; box-shadow: 0 0 0 3px rgba(0, 184, 148, 0.1); }
+        .success-message { background: #d1fae5; color: #065f46; padding: 1rem; border-radius: 8px; margin-bottom: 1rem; }
+        .error-message { background: #fee2e2; color: #991b1b; padding: 1rem; border-radius: 8px; margin-bottom: 1rem; }
     </style>
 </head>
 <body>
 
     <div class="app-container">
-        <!-- Sidebar Navigasi -->
         <aside class="sidebar">
             <div class="sidebar-header">
-                SIAKAD FTTK (Admin)
+                <div class="brand-icon"><i class="fas fa-graduation-cap"></i></div>
+                <div>EDUSYS</div>
             </div>
             
-            <?php
-                // Ambil variabel 'active_link' yang di-set oleh view anak
-                $active_link = $active_link ?? 'dashboard';
-            ?>
+            <?php $active = $active_link ?? 'dashboard'; ?>
 
             <ul class="sidebar-menu">
-                <li >
-                    <a href="<?= base_url('/admin/dashboard') ?>" 
-                       class="<?= ($active_link === 'dashboard') ? 'active' : '' ?>">
-                       Dashboard
+                <li>
+                    <a href="<?= base_url('/admin/dashboard') ?>" class="<?= ($active == 'dashboard') ? 'active' : '' ?>">
+                        <i class="fas fa-th-large"></i> <span>Dashboard</span>
                     </a>
                 </li>
-                <li >
-                    <a href="<?= base_url('/admin/user') ?>"
-                       class="<?= ($active_link === 'user') ? 'active' : '' ?>">
-                       Kelola User
+                <li style="margin-top: 10px; padding-left: 15px; font-size: 0.75rem; color: #94a3b8; font-weight: 600; text-transform: uppercase;">Master Data</li>
+                <li>
+                    <a href="<?= base_url('/admin/user') ?>" class="<?= ($active == 'user') ? 'active' : '' ?>">
+                        <i class="fas fa-users-cog"></i> <span>Data User</span>
                     </a>
                 </li>
-                <li >
-                    <a href="<?= base_url('/admin/mahasiswa') ?>"
-                       class="<?= ($active_link === 'mahasiswa') ? 'active' : '' ?>">
-                       Kelola Mahasiswa
+                <li>
+                    <a href="<?= base_url('/admin/mahasiswa') ?>" class="<?= ($active == 'mahasiswa') ? 'active' : '' ?>">
+                        <i class="fas fa-user-graduate"></i> <span>Mahasiswa</span>
                     </a>
                 </li>
-                <li >
-                    <a href="<?= base_url('/admin/dosen') ?>"
-                       class="<?= ($active_link === 'dosen') ? 'active' : '' ?>">
-                       Kelola Dosen
+                <li>
+                    <a href="<?= base_url('/admin/dosen') ?>" class="<?= ($active == 'dosen') ? 'active' : '' ?>">
+                        <i class="fas fa-chalkboard-teacher"></i> <span>Dosen</span>
                     </a>
                 </li>
-                <!-- TAMBAHKAN LINK BARU DI SINI -->
-                <li >
-                    <a href="<?= base_url('/admin/matakuliah') ?>"
-                       class="<?= ($active_link === 'matakuliah') ? 'active' : '' ?>">
-                       Kelola Mata Kuliah
+                <li>
+                    <a href="<?= base_url('/admin/matakuliah') ?>" class="<?= ($active == 'matakuliah') ? 'active' : '' ?>">
+                        <i class="fas fa-book"></i> <span>Mata Kuliah</span>
                     </a>
                 </li>
-                <li >
-                    <a href="<?= base_url('/admin/ruangan') ?>"
-                       class="<?= ($active_link === 'ruangan') ? 'active' : '' ?>">
-                       Kelola Ruangan
+                <li>
+                    <a href="<?= base_url('/admin/ruangan') ?>" class="<?= ($active == 'ruangan') ? 'active' : '' ?>">
+                        <i class="fas fa-door-open"></i> <span>Ruangan</span>
                     </a>
                 </li>
-                <li >
-                    <a href="<?= base_url('/admin/jadwal') ?>"
-                       class="<?= ($active_link === 'jadwal') ? 'active' : '' ?>">
-                       Kelola Jadwal
+                <li style="margin-top: 10px; padding-left: 15px; font-size: 0.75rem; color: #94a3b8; font-weight: 600; text-transform: uppercase;">Akademik</li>
+                <li>
+                    <a href="<?= base_url('/admin/jadwal') ?>" class="<?= ($active == 'jadwal') ? 'active' : '' ?>">
+                        <i class="fas fa-calendar-alt"></i> <span>Jadwal Kuliah</span>
                     </a>
                 </li>
             </ul>
         </aside>
 
-        <!-- Konten Utama -->
         <main class="main-content">
-            <!-- Header Halaman -->
             <header class="header">
-                <h1 class="header-title">
-                    <!-- Judul halaman diambil dari section 'page_title' -->
-                    <?= $this->renderSection('page_title', 'Admin Dashboard') ?>
-                </h1>
-                <a href="<?= base_url('/logout') ?>" class="logout-btn">Logout</a>
+                <h2 class="page-title">
+                    <?= $this->renderSection('page_title', 'Dashboard') ?>
+                </h2>
+                <div class="user-profile">
+                    <div class="user-info">
+                        <span>Administrator</span>
+                        <small>Admin Utama</small>
+                    </div>
+                    <a href="<?= base_url('/logout') ?>" class="logout-btn" title="Logout">
+                        <i class="fas fa-power-off"></i>
+                    </a>
+                </div>
             </header>
 
-            <!-- Konten spesifik per halaman -->
             <section class="content-body">
                 <div class="content-box">
                     <?= $this->renderSection('content') ?>
@@ -263,4 +296,3 @@
 
 </body>
 </html>
-

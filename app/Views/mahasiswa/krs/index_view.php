@@ -1,82 +1,88 @@
-<!-- 1. Memakai layout master -->
 <?= $this->extend('layouts/mahasiswa_layout') ?>
 
-<!-- 2. Mengisi title -->
 <?= $this->section('title') ?>
     Ambil KRS
 <?= $this->endSection() ?>
 
-<!-- 3. Mengisi sidebar_menu (tandai 'Ambil KRS' sebagai active) -->
 <?= $this->section('sidebar_menu') ?>
     <ul class="sidebar-menu">
-        <li><a href="<?= base_url('/mahasiswa/dashboard') ?>">Dashboard</a></li>
-        <li><a href="<?= base_url('/mahasiswa/krs') ?>" class="active">Ambil KRS</a></li>
-        <li><a href="<?= base_url('/mahasiswa/khs') ?>">Lihat KHS & IPK</a></li>
+        <li><a href="<?= base_url('/mahasiswa/dashboard') ?>"><i class="fas fa-home"></i> <span>Dashboard</span></a></li>
+        <li><a href="<?= base_url('/mahasiswa/krs') ?>" class="active"><i class="fas fa-edit"></i> <span>Ambil KRS</span></a></li>
+        <li><a href="<?= base_url('/mahasiswa/khs') ?>"><i class="fas fa-file-invoice"></i> <span>Lihat KHS & IPK</span></a></li>
     </ul>
 <?= $this->endSection() ?>
 
-<!-- 4. Mengisi page_title -->
 <?= $this->section('page_title') ?>
-    Ambil Kartu Rencana Studi (KRS)
+    Pengisian KRS
 <?= $this->endSection() ?>
 
-<!-- 5. Mengisi content (ISI KONTEN LAMA ANDA) -->
 <?= $this->section('content') ?>
     
-    <!-- Menampilkan pesan sukses/error (jika ada) -->
-    <?php 
-    $session = session();
-    if($session->getFlashdata('success')){
-        echo '<div class="message success-message">' . $session->getFlashdata('success') . '</div>';
-    }
-    if($session->getFlashdata('error')){
-        echo '<div class="message error-message">' . $session->getFlashdata('error') . '</div>';
-    }
-    ?>
+    <?php if(session()->getFlashdata('success')): ?>
+        <div class="success-message"><i class="fas fa-check-circle"></i> <?= session()->getFlashdata('success') ?></div>
+    <?php endif; ?>
+    <?php if(session()->getFlashdata('error')): ?>
+        <div class="error-message"><i class="fas fa-exclamation-circle"></i> <?= session()->getFlashdata('error') ?></div>
+    <?php endif; ?>
 
-    <table>
-        <thead>
-            <tr>
-                <th>Kelas</th>
-                <th>Mata Kuliah</th>
-                <th>SKS</th>
-                <th>Dosen Pengampu</th>
-                <th>Hari</th>
-                <th>Jam</th>
-                <th>Ruangan</th>
-                <th>Aksi</th>
-            </tr>
-        </thead>
-        <tbody>
-            <?php foreach ($semua_jadwal as $jdwl) : ?>
+    <div style="background: white; border-radius: 16px; overflow: hidden; border: 1px solid #f1f5f9;">
+        <table style="margin-top: 0; border: none;">
+            <thead>
                 <tr>
-                    <td><?= esc($jdwl['nama_kelas']) ?></td>
-                    <td><?= esc($jdwl['nama_mata_kuliah']) ?></td>
-                    <td><?= esc($jdwl['sks']) ?></td>
-                    <td><?= esc($jdwl['nama_dosen']) ?></td>
-                    <td><?= esc($jdwl['hari']) ?></td>
-                    <td><?= esc($jdwl['jam']) ?></td>
-                    <td><?= esc($jdwl['nama_ruangan']) ?></td>
-                    <td>
-                        <?php if (in_array($jdwl['id_jadwal'], $jadwal_diambil_ids)) : ?>
-                            <span class="btn btn-disabled">Sudah Diambil</span>
-                        <?php else : ?>
-                            <a href="<?= base_url('/mahasiswa/krs/ambil/' . $jdwl['id_jadwal']) ?>" 
-                               class="btn btn-success" 
-                               onclick="return confirm('Yakin ingin mengambil mata kuliah ini?')">
-                               Ambil
-                            </a>
-                        <?php endif; ?>
-                    </td>
+                    <th>Mata Kuliah</th>
+                    <th>Dosen & Waktu</th>
+                    <th>Ruangan</th>
+                    <th style="text-align: center;">Status</th>
                 </tr>
-            <?php endforeach; ?>
+            </thead>
+            <tbody>
+                <?php foreach ($semua_jadwal as $jdwl) : ?>
+                    <?php $sudahDiambil = in_array($jdwl['id_jadwal'], $jadwal_diambil_ids); ?>
+                    <tr style="<?= $sudahDiambil ? 'background-color: #f8fafc; opacity: 0.8;' : '' ?>">
+                        <td>
+                            <strong style="color: #2c3e50; font-size: 1rem;"><?= esc($jdwl['nama_mata_kuliah']) ?></strong>
+                            <div style="margin-top: 4px;">
+                                <span style="background: #e0f2fe; color: #0984e3; padding: 2px 8px; border-radius: 4px; font-size: 0.8rem; font-weight: 600;">
+                                    <?= esc($jdwl['sks']) ?> SKS
+                                </span>
+                                <span style="background: #f1f5f9; color: #64748b; padding: 2px 8px; border-radius: 4px; font-size: 0.8rem; margin-left: 5px;">
+                                    Kelas <?= esc($jdwl['nama_kelas']) ?>
+                                </span>
+                            </div>
+                        </td>
+                        <td>
+                            <div style="color: #334155; font-weight: 500; margin-bottom: 3px;">
+                                <i class="fas fa-user-tie" style="color: #bdc3c7; width: 18px;"></i> <?= esc($jdwl['nama_dosen']) ?>
+                            </div>
+                            <div style="color: #64748b; font-size: 0.9rem;">
+                                <i class="far fa-clock" style="color: #f39c12; width: 18px;"></i> <?= esc($jdwl['hari']) ?>, <?= esc($jdwl['jam']) ?>
+                            </div>
+                        </td>
+                        <td style="color: #64748b;">
+                            <i class="fas fa-map-marker-alt" style="color: #e74c3c;"></i> <?= esc($jdwl['nama_ruangan']) ?>
+                        </td>
+                        <td style="text-align: center;">
+                            <?php if ($sudahDiambil) : ?>
+                                <button class="btn btn-disabled" disabled>
+                                    <i class="fas fa-check"></i> Terambil
+                                </button>
+                            <?php else : ?>
+                                <a href="<?= base_url('/mahasiswa/krs/ambil/' . $jdwl['id_jadwal']) ?>" 
+                                   class="btn btn-success" 
+                                   onclick="return confirm('Yakin ingin mengambil mata kuliah ini?')">
+                                   <i class="fas fa-plus"></i> Ambil
+                                </a>
+                            <?php endif; ?>
+                        </td>
+                    </tr>
+                <?php endforeach; ?>
 
-            <?php if (empty($semua_jadwal)) : ?>
-                <tr>
-                    <td colspan="8">Belum ada jadwal kuliah yang dibuka oleh Admin.</td>
-                </tr>
-            <?php endif; ?>
-        </tbody>
-    </table>
+                <?php if (empty($semua_jadwal)) : ?>
+                    <tr>
+                        <td colspan="4" style="text-align: center; padding: 2rem; color: #95a5a6;">Belum ada jadwal kuliah yang dibuka.</td>
+                    </tr>
+                <?php endif; ?>
+            </tbody>
+        </table>
+    </div>
 <?= $this->endSection() ?>
-

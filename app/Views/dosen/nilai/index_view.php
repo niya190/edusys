@@ -1,139 +1,152 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="id">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Dosen - Isi Nilai</title>
-    <!-- Kita pakai style yang sama -->
+    <title>Isi Nilai - Dosen</title>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
     <style>
-        body { font-family: sans-serif; padding: 2rem; background-color: #f9f9f9; }
-        .container { max-width: 1200px; margin: 0 auto; background: #fff; border: 1px solid #ccc; padding: 1.5rem; border-radius: 8px; }
-        .header { display: flex; justify-content: space-between; align-items: center; border-bottom: 1px solid #eee; padding-bottom: 1rem; margin-bottom: 1rem;}
-        .logout-btn { background: #dc3545; color: white; padding: 0.5rem 1rem; text-decoration: none; border-radius: 4px; }
-        .btn { padding: 0.5rem 1rem; text-decoration: none; border-radius: 4px; color: white; }
-        .btn-back { background: #6c757d; }
-        .btn-submit { background: #28a745; border: none; font-size: 1rem; cursor: pointer; margin-top: 1rem; }
+        :root { --primary-gradient: linear-gradient(135deg, #00b894 0%, #0984e3 100%); --body-bg: #f8fafc; }
+        body { font-family: 'Poppins', sans-serif; background-color: var(--body-bg); margin: 0; color: #334155; padding: 2rem; }
         
-        /* Info kelas */
-        .info-kelas { background: #e2e3e5; padding: 1rem; border-radius: 4px; margin-bottom: 1rem; }
+        .container { max-width: 1100px; margin: 0 auto; background: white; padding: 2.5rem; border-radius: 20px; box-shadow: 0 10px 30px rgba(0,0,0,0.05); }
         
-        /* Tabel */
-        table { width: 100%; border-collapse: collapse; margin-top: 1rem; }
-        th, td { border: 1px solid #ddd; padding: 0.75rem; text-align: left; }
-        th { background-color: #f4f4f4; }
-        td input { width: 90%; padding: 0.5rem; border: 1px solid #ccc; border-radius: 4px; }
+        .header { display: flex; justify-content: space-between; align-items: center; border-bottom: 2px solid #f1f5f9; padding-bottom: 1.5rem; margin-bottom: 2rem; }
+        .header h2 { margin: 0; color: #1e293b; font-size: 1.5rem; display: flex; align-items: center; gap: 10px; }
+        
+        .logout-btn { padding: 0.6rem 1.2rem; border-radius: 8px; background: #fee2e2; color: #ef4444; text-decoration: none; font-weight: 500; transition: 0.2s; }
+        .logout-btn:hover { background: #ef4444; color: white; }
 
-        /* --- PERBAIKAN DI SINI --- */
-        /* CSS untuk pesan sukses dipindahkan ke sini */
-        .success-message {
-            background-color: #d4edda;
-            color: #155724;
-            border: 1px solid #c3e6cb;
-            padding: 0.75rem;
-            border-radius: 4px;
-            margin-top: 1rem;
-            margin-bottom: 1rem;
+        .btn-back { display: inline-flex; align-items: center; gap: 8px; background: #94a3b8; color: white; padding: 0.6rem 1.2rem; border-radius: 8px; text-decoration: none; font-weight: 500; margin-bottom: 1.5rem; transition: 0.2s; }
+        .btn-back:hover { background: #64748b; transform: translateX(-3px); }
+
+        .info-kelas { background: #e0fcf6; padding: 1.5rem; border-radius: 12px; margin-bottom: 2rem; border-left: 5px solid #00b894; display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 1rem; }
+        .info-item label { display: block; font-size: 0.8rem; color: #00b894; font-weight: 600; text-transform: uppercase; margin-bottom: 3px; }
+        .info-item span { font-weight: 600; color: #2d3436; font-size: 1.1rem; }
+
+        table { width: 100%; border-collapse: separate; border-spacing: 0; border: 1px solid #f1f5f9; border-radius: 12px; overflow: hidden; }
+        th { background: #f8fafc; padding: 1rem; text-align: left; font-weight: 600; color: #64748b; text-transform: uppercase; font-size: 0.85rem; border-bottom: 2px solid #e2e8f0; }
+        td { padding: 1rem; border-bottom: 1px solid #f1f5f9; vertical-align: middle; }
+        tr:last-child td { border-bottom: none; }
+        tr:hover td { background: #fdfdfd; }
+
+        /* Input Styles */
+        td input[type="text"] {
+            width: 80%; padding: 0.7rem; border: 2px solid #dfe6e9; border-radius: 8px; 
+            text-align: center; font-size: 1rem; font-weight: 600; color: #2d3436; transition: 0.2s; font-family: inherit;
         }
+        td input[type="text"]:focus {
+            border-color: #00b894; outline: none; box-shadow: 0 0 0 4px rgba(0, 184, 148, 0.1);
+        }
+        td input[readonly] { background: #f1f5f9; border-color: transparent; color: #95a5a6; }
+
+        .btn-submit {
+            background: var(--primary-gradient); color: white; border: none; padding: 1rem 2rem; 
+            font-size: 1rem; font-weight: 600; border-radius: 12px; cursor: pointer; 
+            display: block; width: 100%; margin-top: 2rem; box-shadow: 0 10px 20px rgba(0, 184, 148, 0.2); transition: 0.2s;
+        }
+        .btn-submit:hover { transform: translateY(-3px); box-shadow: 0 15px 30px rgba(0, 184, 148, 0.3); }
+
+        .success-message { background: #d1fae5; color: #065f46; padding: 1rem; border-radius: 8px; margin-bottom: 1.5rem; display: flex; align-items: center; gap: 10px; }
+        .error-message { background: #fee2e2; color: #991b1b; padding: 1rem; border-radius: 8px; margin-bottom: 1.5rem; }
     </style>
 </head>
 <body>
     
     <div class="container">
         <div class="header">
-            <h2>DOSEN DASHBOARD</h2>
-            <a href="<?= base_url('/logout') ?>" class="logout-btn">Logout</a>
+            <h2><i class="fas fa-chalkboard-teacher" style="color: #0984e3;"></i> Panel Penilaian</h2>
+            <a href="<?= base_url('/logout') ?>" class="logout-btn"><i class="fas fa-sign-out-alt"></i> Logout</a>
         </div>
         
-        <!-- --- PERBAIKAN DI SINI --- -->
-        <!-- Satu tombol kembali sudah dihapus -->
-        <a href="<?= base_url('/dosen/jadwal') ?>" class="btn btn-back">Kembali ke Jadwal</a>
+        <a href="<?= base_url('/dosen/jadwal') ?>" class="btn-back"><i class="fas fa-arrow-left"></i> Kembali ke Jadwal</a>
         
-        <!-- Menampilkan pesan sukses (jika ada) -->
-        <?php 
-        $session = session();
-        if($session->getFlashdata('success')){
-            echo '<div class="success-message">' . $session->getFlashdata('success') . '</div>';
-        }
-        ?>
+        <?php if(session()->getFlashdata('success')): ?>
+            <div class="success-message">
+                <i class="fas fa-check-circle"></i> <?= session()->getFlashdata('success') ?>
+            </div>
+        <?php endif; ?>
         
-        <?php if ($info_jadwal) : ?>
-            <div class="info-kelas">
-                <h4>Isi Nilai untuk Kelas:</h4>
-                <p>
-                    <strong>Mata Kuliah:</strong> <?= esc($info_jadwal['nama_mata_kuliah']) ?> (<?= esc($info_jadwal['sks']) ?> SKS) <br>
-                    <strong>Kelas:</strong> <?= esc($info_jadwal['nama_kelas']) ?> | 
-                    <strong>Hari:</strong> <?= esc($info_jadwal['hari']) ?>, <?= esc($info_jadwal['jam']) ?> | 
-                    <strong>Ruang:</strong> <?= esc($info_jadwal['nama_ruangan']) ?>
-                </p>
+        <?php if(session()->getFlashdata('error')): ?>
+            <div class="error-message">
+                <i class="fas fa-exclamation-triangle"></i> <?= session()->getFlashdata('error') ?>
             </div>
         <?php endif; ?>
 
-        <!-- 
-          FORM UTAMA 
-          Akan mengirim semua data nilai ke /dosen/nilai/save
-        -->
+        <?php if ($info_jadwal) : ?>
+            <div class="info-kelas">
+                <div class="info-item">
+                    <label>Mata Kuliah</label>
+                    <span><?= esc($info_jadwal['nama_mata_kuliah']) ?></span>
+                </div>
+                <div class="info-item">
+                    <label>Kelas / SKS</label>
+                    <span><?= esc($info_jadwal['nama_kelas']) ?> / <?= esc($info_jadwal['sks']) ?> SKS</span>
+                </div>
+                <div class="info-item">
+                    <label>Jadwal</label>
+                    <span><?= esc($info_jadwal['hari']) ?>, <?= esc($info_jadwal['jam']) ?></span>
+                </div>
+                <div class="info-item">
+                    <label>Ruangan</label>
+                    <span><?= esc($info_jadwal['nama_ruangan']) ?></span>
+                </div>
+            </div>
+        <?php endif; ?>
+
         <form action="<?= base_url('/dosen/nilai/save') ?>" method="POST">
             <?= csrf_field() ?>
-            <!-- 
-              Kita kirim id_jadwal secara tersembunyi
-              agar controller tahu nilai ini untuk jadwal mana
-            -->
             <input type="hidden" name="id_jadwal" value="<?= esc($info_jadwal['id_jadwal'] ?? '') ?>">
 
             <table>
                 <thead>
                     <tr>
-                        <th style="width: 15%;">NIM</th>
-                        <th style="width: 45%;">Nama Mahasiswa</th>
-                        <th style="width: 20%;">Nilai Angka</th>
-                        <th style="width: 20%;">Nilai Huruf</th>
+                        <th style="width: 20%;">NIM</th>
+                        <th style="width: 40%;">Nama Mahasiswa</th>
+                        <th style="width: 20%; text-align: center;">Nilai Angka (0-100)</th>
+                        <th style="width: 20%; text-align: center;">Nilai Huruf</th>
                     </tr>
                 </thead>
                 <tbody>
-                    <!-- Loop daftar mahasiswa di kelas ini -->
                     <?php foreach ($mahasiswa_di_kelas as $mhs) : ?>
                         <tr>
-                            <td><?= esc($mhs['nim']) ?></td>
+                            <td style="font-weight: 500;"><?= esc($mhs['nim']) ?></td>
                             <td><?= esc($mhs['nama']) ?></td>
-                            <td>
-                                <!-- 
-                                  PENTING:
-                                  Nama input adalah array 'nilai'
-                                  dengan key 'id_rencana_studi'
-                                -->
+                            <td style="text-align: center;">
                                 <input type="text" 
                                        name="nilai[<?= esc($mhs['id_rencana_studi']) ?>][nilai_angka]" 
-                                       value="<?= esc($mhs['nilai_angka'] ?? '') ?>">
+                                       value="<?= esc($mhs['nilai_angka'] ?? '') ?>"
+                                       placeholder="0">
                             </td>
-                            <td>
-                                <!-- 
-                                  Nilai huruf ditampilkan tapi tidak bisa diubah
-                                  Karena akan di-generate otomatis berdasarkan nilai angka
-                                -->
+                            <td style="text-align: center;">
                                 <input type="text" 
                                        name="nilai[<?= esc($mhs['id_rencana_studi']) ?>][nilai_huruf]" 
-                                       value="<?= esc($mhs['nilai_huruf'] ?? '') ?>" 
-                                       readonly>
+                                       value="<?= esc($mhs['nilai_huruf'] ?? '-') ?>" 
+                                       readonly
+                                       tabindex="-1"> </td>
                         </tr>
                     <?php endforeach; ?>
 
                     <?php if (empty($mahasiswa_di_kelas)) : ?>
                         <tr>
-                            <td colspan="4">Belum ada mahasiswa yang mengambil kelas ini.</td>
+                            <td colspan="4" style="text-align: center; padding: 3rem; color: #95a5a6;">
+                                <i class="fas fa-user-slash" style="font-size: 2rem; margin-bottom: 10px; display: block;"></i>
+                                Belum ada mahasiswa yang mengambil kelas ini.
+                            </td>
                         </tr>
                     <?php endif; ?>
                 </tbody>
             </table>
 
             <?php if (!empty($mahasiswa_di_kelas)) : ?>
-                <button type="submit" class="btn btn-submit">Simpan Semua Perubahan Nilai</button>
-                
-                <!-- --- PERBAIKAN DI SINI --- -->
-                <!-- Kode CSS yang salah tempat sudah dihapus -->
-                
+                <button type="submit" class="btn-submit">
+                    <i class="fas fa-save" style="margin-right: 8px;"></i> Simpan & Kalkulasi Nilai
+                </button>
             <?php endif; ?>
 
-        </form> <!-- Tutup Form Utama -->
+        </form>
     </div>
 
 </body>

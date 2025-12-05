@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Dashboard - SIAKAD FTTK</title>
+    <title>Dashboard - EDUSYS FTTK</title>
     <style>
         body { font-family: sans-serif; padding: 2rem; }
         .container { max-width: 1000px; margin: 0 auto; background: #fff; border: 1px solid #ccc; padding: 1.5rem; border-radius: 8px; }
@@ -15,7 +15,7 @@
     
     <div class="container">
         <div class="header">
-            <h2>Selamat Datang di SIAKAD FTTK</h2>
+            <h2>Selamat Datang di EDUSYS FTTK</h2>
             <a href="<?= base_url('/logout') ?>" class="logout-btn">Logout</a>
         </div>
         
