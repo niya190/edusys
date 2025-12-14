@@ -6,30 +6,22 @@ use App\Controllers\BaseController;
 
 class Dashboard extends BaseController
 {
-    /**
-     * Ini adalah controller "Pengarah" atau "Router"
-     * Tugasnya hanya me-redirect user berdasarkan role
-     */
     public function index()
     {
         $session = session();
         $role = $session->get('role');
 
-        // Cek role dan redirect ke dashboard yang sesuai
         switch ($role) {
             case 'admin':
                 return redirect()->to('/admin/dashboard');
-                break;
             case 'mahasiswa':
-                return redirect()->to('/mahasiswa/dashboard'); // <-- Arahkan ke sini
-                break;
-            case 'dosen':
-                return redirect()->to('/dosen/dashboard');
-                break;
+                return redirect()->to('/mahasiswa/dashboard');
+            case 'kaprodi':
+                return redirect()->to('/kaprodi/dashboard'); // Arahkan ke folder Kaprodi
+            case 'pimpinan':
+                return redirect()->to('/pimpinan/dashboard'); // Arahkan ke folder Pimpinan
             default:
-                // Jika role tidak jelas, tendang kembali ke login
                 return redirect()->to('/logout');
-                break;
         }
     }
 }

@@ -18,17 +18,16 @@ class Filters extends BaseConfig
      * @var array<string, class-string|list<class-string>>
      */
     public array $aliases = [
-        'csrf'     => CSRF::class,
-        'toolbar'  => DebugToolbar::class,
-        'honeypot' => Honeypot::class,
-        'invalidchars' => InvalidChars::class,
-        'secureheaders' => SecureHeaders::class,
-        'auth'     => \App\Filters\AuthFilter::class, // Filter login umum
+        'csrf'     => \CodeIgniter\Filters\CSRF::class,
+        'toolbar'  => \CodeIgniter\Filters\DebugToolbar::class,
+        'honeypot' => \CodeIgniter\Filters\Honeypot::class,
         
-        // --- TAMBAHKAN 3 ALIAS BARU INI ---
-        'admin'    => \App\Filters\AdminFilter::class,
+        // --- Filter Custom Kita ---
+        'auth'      => \App\Filters\AuthFilter::class,
+        'admin'     => \App\Filters\AdminFilter::class,
         'mahasiswa' => \App\Filters\MahasiswaFilter::class,
-        'dosen'    => \App\Filters\DosenFilter::class,
+        'kaprodi'   => \App\Filters\KaprodiFilter::class,   // BARU
+        'pimpinan'  => \App\Filters\PimpinanFilter::class,  // BARU
     ];
 
     /**
